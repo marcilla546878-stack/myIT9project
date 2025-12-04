@@ -4,11 +4,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
-    protected $primaryKey = 'role_id';
-    protected $fillable = ['role_name'];
+    protected $primaryKey = "role_id";
 
     public function users()
     {
-        return $this->hasMany(User::class, 'role_id', 'role_id');
+        return $this->hasMany(User::class, 'role_id');
     }
 }
+

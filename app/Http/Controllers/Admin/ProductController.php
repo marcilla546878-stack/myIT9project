@@ -1,66 +1,61 @@
 <?php
-namespace App\Http\Controllers\Admin;
-use Illuminate\Routing\Controller as BaseController;
-use Illuminate\Http\Request;
-use App\Models\Product;
 
-class ProductController extends BaseController
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Product;
+use Illuminate\Http\Request;
+
+class ProductController extends Controller
 {
-    
     public function index()
     {
-        $products = Product::orderBy('created_at','desc')->paginate(12);
+        $products = Product::orderBy('product_id','desc')->paginate(12);
         return view('admin.products.index', compact('products'));
     }
-
-    
 
     public function create()
     {
         return view('admin.products.create');
     }
 
-    
     public function store(Request $request)
-{
-    $request->validate([
-        'product_name' => 'required',
-        'product_price' => 'required|numeric',
-        'product_image' => 'required',
-        'category' => 'required',
-        'quantity' => 'required|integer',
-    ]);
-
-    Product::create([
-        'product_name' => $request->product_name,
-        'product_price' => $request->product_price,
-        'product_desc' => $request->product_desc,
-        'product_image' => $request->product_image, 
-        'category' => $request->category,
-        'quantity' => $request->quantity,
-        'status' => 'Available'
-    ]);
-
-    return redirect()->back()->with('success', 'Product added successfully!');
-}
-
-    public function edit(Product $product)
     {
+        $request->validate([
+            'product_name'  => 'required',
+            'product_price' => 'required|numeric',
+            'category'      => 'required',
+            'quantity'      => 'required|integer',
+            'product_image' => 'required',
+        ]);
+
+        Product::create($request->all());
+
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product added successfully!');
+    }
+
+    public function edit($product_id)
+    {
+        $product = Product::findOrFail($product_id);
         return view('admin.products.edit', compact('product'));
     }
 
-    public function update(Request $r, Product $product)
+    public function update(Request $request, $product_id)
     {
-        $r->validate(['product_name'=>'required','product_price'=>'required|numeric']);
-        $product->update($r->only(['product_name','product_price','product_desc','product_image','category','status','quantity']));
-        return redirect()->route('admin.products.index')->with('success','Product updated');
+        $product = Product::findOrFail($product_id);
+
+        $product->update($request->all());
+
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product updated successfully!');
     }
 
-    public function destroy(Product $product)
+    public function destroy($product_id)
     {
-        $product->delete();
-        return back()->with('success','Deleted');
-    }
+        Product::destroy($product_id);
 
-    
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product deleted successfully!');
+    }
 }

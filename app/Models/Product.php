@@ -4,19 +4,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = [
-        'product_name',
-        'product_price',
-        'product_desc',
-        'product_image',
-        'category',
-        'status',
-        'quantity'
-    ];
-    protected $primaryKey = 'product_id';
+    protected $primaryKey = "product_id";
 
-    public function getRouteKeyName()
+    public function category()
     {
-        return 'product_id';
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class, 'product_id');
     }
 }

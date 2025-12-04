@@ -1,39 +1,25 @@
 <?php
+public function register(Request $request)
 
-namespace App\Http\Controllers\Auth;
-
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
-
-class RegisterController extends Controller
 {
-    public function showRegistrationForm()
-    {
-        return view('auth.register'); // resources/views/auth/register.blade.php
-    }
+    $request->validate([
+        'firstname'            => 'required|string|max:255',
+        'lastname'             => 'required|string|max:255',
+        'email'                => 'required|email|unique:users,email',
+        'password'             => 'required|min:6|confirmed',
+    ]);
 
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed', // requires password_confirmation field
-        ]);
+    $user = User::create([
+        // don't set user_id; DB will auto-increment
+        'firstname'  => $request->firstname,
+        'middlename' => $request->middlename ?? null,
+        'lastname'   => $request->lastname,
+        'email'      => $request->email,
+        'password'   => Hash::make($request->password),
+        'role_id'    => 2, // e.g. 2 for regular user; ensure this exists in roles table
+    ]);
 
-        $user = User::create([
-            'user_id'    => $request->id,
-            'firstname'  => $request->firstname,
-            'lastname'   => $request->lastname,
-            'email'      => $request->email,
-            'password'   => Hash::make($request->password),
-            'role_id'    => 1,  // Make admin if needed
-        ]);
+    Auth::login($user);
 
-        Auth::login($user);
-
-        return redirect('/')->with('success', 'Account created successfully!');
-    }
+    return redirect()->route('shop')->with('success', 'Account created successfully!');
 }

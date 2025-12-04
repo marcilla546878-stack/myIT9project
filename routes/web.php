@@ -5,13 +5,19 @@ use Illuminate\Support\Facades\Route;
 // Admin Controllers
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\DeliveryController;
+use App\Http\Controllers\Admin\CategoryController;
+
+
 
 // User Controllers
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\UserController;
+
 
 
 // ---------------------------------------------
@@ -31,9 +37,12 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
     Route::get('/orders', [DashboardController::class, 'orders'])
         ->name('admin.orders');
 
-    // Products CRUD (admin only)
     Route::resource('products', ProductController::class)
         ->names('admin.products');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    Route::get('/orders', [OrderController::class, 'adminIndex'])->name('admin.orders');
 });
 
 
@@ -75,4 +84,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/order/{id}', [OrderController::class,'show'])->name('orders.show');
 
     Route::post('/orders', [OrderController::class,'store'])->name('orders.store');
+
+
+// User Profile update
+    Route::get('/profile', [UserController::class, 'profile'])->name('user.profile');
+    Route::post('/profile/update', [UserController::class, 'update'])->name('user.profile.update');
+
+    
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
 });
+
+
+

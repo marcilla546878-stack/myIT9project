@@ -30,6 +30,8 @@ class LoginController extends Controller
         return back()->withErrors([
             'email' => 'Invalid email or password.',
         ])->withInput();
+
+        
     }
 
     public function logout(Request $request)

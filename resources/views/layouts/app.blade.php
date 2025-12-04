@@ -39,57 +39,98 @@
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container">
-        <a class="navbar-brand nav-brand" href="{{ url('/') }}">
-            👜 The Bag Boutique
-        </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <a class="navbar-brand" href="{{ route('home') }}">
+                MyShop
+            </a>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-            
-            <ul class="navbar-nav ms-auto">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
+            <div class="collapse navbar-collapse" id="navbarNav">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('shop') }}">Shop</a>
-                </li>
+                <ul class="navbar-nav me-auto">
 
-                @guest
+                    {{-- PUBLIC LINKS --}}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Login</a>
+                        <a class="nav-link" href="{{ route('shop') }}">Shop</a>
                     </li>
-                    
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register') }}">Register</a>
-                    </li>
-                @endguest
 
-                @auth
+                    {{-- USER LOGGED IN --}}
+                    @auth
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">
-                            {{ Auth::user()->firstname }} {{ Auth::user()->lastname }}
-                        </a>
+                        {{-- ADMIN ONLY MENU --}}
+                        @if(auth()->user()->role === 'admin')
 
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="{{ route('profile') }}">Profile</a></li>
-                            <li><hr></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="dropdown-item text-danger">Logout</button>
-                                </form>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                                    Admin Dashboard
+                                </a>
                             </li>
-                        </ul>
-                    </li>
 
-                @endauth
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.products.index') }}">
+                                    Manage Products
+                                </a>
+                            </li>
 
-            </ul>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.orders') }}">
+                                    All Orders
+                                </a>
+                            </li>
+
+                        @else
+
+                            {{-- NORMAL USER MENU --}}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('orders.index') }}">
+                                    My Orders
+                                </a>
+                            </li>
+
+                        @endif
+
+                    @endauth
+
+                </ul>
+
+                {{-- RIGHT SIDE (AUTH) --}}
+                <ul class="navbar-nav">
+
+                    @guest
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">Login</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('register') }}">Register</a>
+                        </li>
+                    @endguest
+
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('profile') }}">
+                                {{ auth()->user()->firstname }}
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button class="btn btn-danger btn-sm">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    @endauth
+
+                </ul>
+
+            </div>
         </div>
-    </div>
 </nav>
 
 <!-- Page Content -->
@@ -116,3 +157,4 @@
 
 </body>
 </html>
+

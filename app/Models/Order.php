@@ -4,20 +4,25 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $primaryKey = 'order_id';
-    protected $fillable = ['user_id','total','status'];
+    protected $primaryKey = "order_id";
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     public function items()
     {
-        return $this->hasMany(OrderItem::class, 'order_id', 'order_id');
+        return $this->hasMany(OrderItem::class, 'order_id');
     }
-}
 
-class OrderItem extends Model
-{
-    protected $primaryKey = 'item_id';
-    protected $fillable = ['order_id','user_id','product_id','quantity','status'];
+    public function payment()
+    {
+        return $this->hasOne(Payment::class, 'order_id');
+    }
 
-    public function product() { return $this->belongsTo(Product::class, 'product_id','product_id'); }
-    public function order() { return $this->belongsTo(Order::class, 'order_id','order_id'); }
+    public function delivery()
+    {
+        return $this->hasOne(Delivery::class, 'order_id');
+    }
 }
