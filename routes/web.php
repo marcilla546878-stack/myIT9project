@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Admin Controllers
+// Admin Controller
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
@@ -12,7 +12,7 @@ use App\Http\Controllers\Admin\CategoryController;
 
 
 
-// User Controllers
+// User Controller
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ShopController;
@@ -20,9 +20,9 @@ use App\Http\Controllers\UserController;
 
 
 
-// ---------------------------------------------
-// ADMIN ROUTES
-// ---------------------------------------------
+
+// Admin
+
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 
     // Dashboard (home for admin)
@@ -46,10 +46,8 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 });
 
 
-// ---------------------------------------------
-// USER / GUEST ROUTES
-// ---------------------------------------------
 
+// User
 // Shop
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 
@@ -60,6 +58,7 @@ Route::get('/', function () {
 
 
 // Auth
+
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 

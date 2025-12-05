@@ -1,13 +1,21 @@
 <?php
+namespace App\Http\Middleware;
+
 use Illuminate\Support\Facades\Auth;
+use Closure;
+use Illuminate\Http\Request;
 
-public function handle(Request $request, Closure $next)
+class IsAdmin
 {
-    $user = $request->user();
+    public function handle(Request $request, Closure $next)
+    {
+        $users = $request->user();
 
-    if ($user && $user->role && strtolower($user->role->role_name) === 'admin') {
-        return $next($request);
+        if ($users && $users->role && strtolower($users->role->role_name) === 'admin') {
+            return $next($request);
+        }
+
+        return redirect()->route('login')->with('error', 'Access denied.');
     }
-
-    return redirect()->route('login')->with('error', 'Access denied.');
 }
+

@@ -7,7 +7,6 @@
 
     <h2 class="mb-4">👜 Shop All Bags</h2>
 
-    {{-- Category Filter --}}
     <form method="GET" action="{{ route('shop') }}" class="mb-4 d-flex w-50">
         <label class="me-2 mt-2">Category:</label>
         <select name="category" class="form-select me-2" required>

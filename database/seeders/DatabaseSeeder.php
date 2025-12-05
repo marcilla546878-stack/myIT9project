@@ -9,12 +9,12 @@ Role::firstOrCreate(['role_name' => 'user']);
 $adminRole = Role::where('role_name', 'admin')->first();
 
 User::firstOrCreate(
-  ['email' => 'admin@example.com'],
+  ['email' => 'admin@gmail.com'],
   [
     'firstname'   => 'Admin',
     'lastname'    => 'User',
     'middlename'  => '',
-    'password'    => Hash::make('password123'),
+    'password'    => Hash::make('password'),
     'role_id'     => $adminRole->role_id,
     'user_status' => 'active'
   ]

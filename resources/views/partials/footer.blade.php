@@ -1,3 +1,3 @@
 <div class="footer">
-    <p>© {{ date('Y') }} Dashboard Directory System | All Rights Reserved</p>
+    <p>© {{ date('Y') }} TERMS AND CONDITIONS |PRIVACY AND POLICY| All Rights Reserved</p>
 </div>

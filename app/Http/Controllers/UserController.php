@@ -12,8 +12,8 @@ class UserController extends Controller
     // Show user profile
     public function profile()
     {
-        $user = Auth::user();
-        return view('profile', compact('user'));
+        $users = Auth::users();
+        return view('profile', compact('users'));
     }
 
     // Update profile info
@@ -25,11 +25,11 @@ class UserController extends Controller
             'email'     => 'required|email',
         ]);
 
-        $user = Auth::user();
-        $user->firstname = $request->firstname;
-        $user->lastname  = $request->lastname;
-        $user->email     = $request->email;
-        $user->save();
+        $users = Auth::users();
+        $users->firstname = $request->firstname;
+        $users->lastname  = $request->lastname;
+        $users->email     = $request->email;
+        $users->save();
 
         return redirect()->back()->with('status', 'Profile updated successfully!');
     }
@@ -43,14 +43,14 @@ class UserController extends Controller
             'confirm_new_password'  => 'required|same:new_password',
         ]);
 
-        $user = Auth::user();
+        $users = Auth::users();
 
-        if (!Hash::check($request->current_password, $user->password)) {
+        if (!Hash::check($request->current_password, $users->password)) {
             return back()->withErrors(['current_password' => 'Current password is incorrect.']);
         }
 
-        $user->password = Hash::make($request->new_password);
-        $user->save();
+        $users->password = Hash::make($request->new_password);
+        $users->save();
 
         return redirect()->back()->with('status', 'Password updated successfully!');
     }

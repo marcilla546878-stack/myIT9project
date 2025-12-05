@@ -1,25 +1,40 @@
 <?php
-public function register(Request $request)
 
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class RegisterController
 {
+    public function register(Request $request)
+    {
     $request->validate([
-        'firstname'            => 'required|string|max:255',
-        'lastname'             => 'required|string|max:255',
-        'email'                => 'required|email|unique:users,email',
-        'password'             => 'required|min:6|confirmed',
+        'firstname'     => 'required|string|max:255',
+            'middlename'    => 'required|string|max:255',
+            'lastname'      => 'required|string|max:255',
+            'email'         => 'required|email|unique:users,email',
+            'password'      => 'required|min:6',
+            'phone_number'  => 'required',
+            'user_address'  => 'required',
     ]);
 
-    $user = User::create([
-        // don't set user_id; DB will auto-increment
-        'firstname'  => $request->firstname,
-        'middlename' => $request->middlename ?? null,
-        'lastname'   => $request->lastname,
-        'email'      => $request->email,
-        'password'   => Hash::make($request->password),
-        'role_id'    => 2, // e.g. 2 for regular user; ensure this exists in roles table
+    $users = User::create([
+       'firstname'     => $request->firstname,
+            'middlename'    => $request->middlename,
+            'lastname'      => $request->lastname,
+            'email'         => $request->email,
+            'password'      => Hash::make($request->password),
+            'phone_number'  => $request->phone_number,
+            'user_address'  => $request->user_address,
     ]);
 
-    Auth::login($user);
+    Auth::login($users);
 
     return redirect()->route('shop')->with('success', 'Account created successfully!');
+    }
 }
+
+

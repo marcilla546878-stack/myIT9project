@@ -13,26 +13,34 @@ class LoginController extends Controller
         return view('auth.login'); // resources/views/auth/login.blade.php
     }
 
-    public function login(Request $request)
-    {
-        $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required'
-        ]);
 
-        $credentials = $request->only('email', 'password');
+public function login(Request $request)
+{
+    $request->validate([
+        'email'    => 'required|email',
+        'password' => 'required'
+    ]);
 
-        if (Auth::attempt($credentials, $request->remember)) {
-            $request->session()->regenerate();
-            return redirect()->intended('/')->with('success', 'Logged in successfully!');
+    $credentials = $request->only('email', 'password');
+    
+    if (Auth::attempt(credentials: $credentials)) {
+        $request->session()->regenerate();
+
+        // Get authenticated user
+        $user = Auth::user();
+        
+        // Redirect admin to dashboard, others to home
+        if ($user->role_id == 1) {
+            return redirect()->route('admin.dashboard')->with('success', 'Logged in as admin!');
         }
 
-        return back()->withErrors([
-            'email' => 'Invalid email or password.',
-        ])->withInput();
-
-        
+        return redirect()->route('home')->with('success', 'Logged in successfully!');
     }
+
+    return back()->withErrors([
+        'email' => 'Invalid email or password.',
+    ])->withInput();
+}
 
     public function logout(Request $request)
     {

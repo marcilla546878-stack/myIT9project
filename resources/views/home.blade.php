@@ -4,7 +4,6 @@
 
 @section('content')
 
-{{-- Hero Section --}}
 <div class="p-5 mb-4 text-white rounded-3" 
      style="background: url('https://img.lovepik.com/bg/20240225/Immerse-in-Online-Shopping-Experience-Stylish-3D-Rendered-Boutique-Bags_3701511_wh1200.jpg') center/cover no-repeat;">
     <div class="container py-5 text-center">
@@ -102,7 +101,7 @@
             @endforeach
         </div>
     @else
-        <p class="text-center text-muted">No featured products available.</p>
+        <p class="text-center text-muted"></p>
     @endif
 </div>
 
