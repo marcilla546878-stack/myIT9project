@@ -17,6 +17,13 @@
 
         <div class="col-md-4">
             <div class="card p-3 text-center">
+                <h4>Total Products</h4>
+                <p class="display-6">{{ $totalProducts }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
                 <h4>Total Orders</h4>
                 <p class="display-6">{{ $totalOrders }}</p>
             </div>

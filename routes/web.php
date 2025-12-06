@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+
 // Admin Controller
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
@@ -11,88 +12,67 @@ use App\Http\Controllers\Admin\DeliveryController;
 use App\Http\Controllers\Admin\CategoryController;
 
 
-
 // User Controller
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\ShopController;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\User\ShopController;
 use App\Http\Controllers\UserController;
 
 
+
+// Auth
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register')->middleware('guest');
+Route::post('/register', [RegisterController::class, 'register'])->middleware('guest');
+
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Home 
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+Route::get('/shop', [ShopController::class, 'shop'])->name('user.shop');
 
 
 // Admin
 
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 
-    // Dashboard (home for admin)
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('admin.dashboard');
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
 
-    // Show single order (admin panel)
-    Route::get('/orders/{id}', [DashboardController::class, 'showOrder'])
-        ->name('admin.orders.show');
+    Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
+    Route::resource('products', App\Http\Controllers\Admin\ProductController::class);
 
-    // List all orders for admin
-    Route::get('/orders', [DashboardController::class, 'orders'])
-        ->name('admin.orders');
+    Route::get('orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{id}', [App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
+    Route::put('orders/{id}/status', [App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.updateStatus');
 
-    Route::resource('products', ProductController::class)
-        ->names('admin.products');
+    Route::get('delivery', [App\Http\Controllers\Admin\DeliveryController::class, 'index'])->name('delivery.index');
+    Route::get('delivery/create', [App\Http\Controllers\Admin\DeliveryController::class, 'create'])->name('delivery.create');
+    Route::post('delivery', [App\Http\Controllers\Admin\DeliveryController::class, 'store'])->name('delivery.store');
+    Route::put('delivery/{id}', [App\Http\Controllers\Admin\DeliveryController::class, 'update'])->name('delivery.update');
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-
-    Route::get('/orders', [OrderController::class, 'adminIndex'])->name('admin.orders');
+    Route::get('payments', [App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
+    Route::get('payments/{id}', [App\Http\Controllers\Admin\PaymentController::class, 'show'])->name('payments.show');
 });
 
 
 
-// User
-// Shop
-Route::get('/shop', [ShopController::class, 'index'])->name('shop');
-
-// Home (for users)
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+// Update profile
+Route::post('/profile', [UserController::class, 'updateProfile'])->middleware('auth')->name('profile.update');
 
 
-// Auth
+// USER SHOP ROUTES
+Route::get('/shop', [ShopController::class, 'shop'])->name('shop');
+Route::get('/product/{id}', [ShopController::class, 'productDetails'])->name('product.details');
+Route::post('/order-now/{id}', [ShopController::class, 'orderNow'])->name('order.now');
 
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [LoginController::class, 'login']);
-
-Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterController::class, 'register']);
-
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
-
-// Profile
-Route::get('/profile', function () {
-    return view('profile');
-})->middleware('auth')->name('profile');
-
-
-// Checkout & Orders (User)
-Route::middleware('auth')->group(function () {
-
-    Route::post('/checkout', [OrderController::class,'checkout'])->name('checkout');
-
-    // User viewing their own order
-    Route::get('/order/{id}', [OrderController::class,'show'])->name('orders.show');
-
-    Route::post('/orders', [OrderController::class,'store'])->name('orders.store');
-
-
-// User Profile update
-    Route::get('/profile', [UserController::class, 'profile'])->name('user.profile');
-    Route::post('/profile/update', [UserController::class, 'update'])->name('user.profile.update');
-
-    
-    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
-});
-
-
-
+Route::get('/orders', [ShopController::class, 'orders'])->name('user.orders');
+Route::get('/delivery', [ShopController::class, 'delivery'])->name('delivery');
+Route::get('/payment', [ShopController::class, 'payment'])->name('payment');

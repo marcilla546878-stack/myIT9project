@@ -40,62 +40,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container">
 
-            <a class="navbar-brand" href="{{ route('home') }}">
-                MyShop
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
-                    data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-
-                <ul class="navbar-nav me-auto">
-
-                    {{-- PUBLIC LINKS --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('shop') }}">Shop</a>
-                    </li>
-
-                    {{-- USER LOGGED IN --}}
-                    @auth
-
-                        {{-- ADMIN ONLY MENU --}}
-                        @if(auth()->user()->role === 'admin')
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                                    Admin Dashboard
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.products.index') }}">
-                                    Manage Products
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.orders') }}">
-                                    All Orders
-                                </a>
-                            </li>
-
-                        @else
-
-                            {{-- NORMAL USER MENU --}}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('orders.index') }}">
-                                    My Orders
-                                </a>
-                            </li>
-
-                        @endif
-
-                    @endauth
-
-                </ul>
 
                 {{-- RIGHT SIDE (AUTH) --}}
                 <ul class="navbar-nav">
@@ -157,4 +101,3 @@
 
 </body>
 </html>
-

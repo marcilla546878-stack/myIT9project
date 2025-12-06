@@ -2,35 +2,39 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
-class RegisterController extends Controller
+class RegisterController
 {
-    public function showRegistrationForm()
-    {
-        return view('auth.register'); // resources/views/auth/register.blade.php
-    }
-
     public function register(Request $request)
     {
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed', // requires password_confirmation field
-        ]);
+    $request->validate([
+        'firstname'     => 'required|string|max:255',
+            'middlename'    => 'required|string|max:255',
+            'lastname'      => 'required|string|max:255',
+            'email'         => 'required|email|unique:users,email',
+            'password'      => 'required|min:6',
+            'phone_number'  => 'required',
+            'user_address'  => 'required',
+    ]);
 
-        $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+    $users = User::create([
+       'firstname'     => $request->firstname,
+            'middlename'    => $request->middlename,
+            'lastname'      => $request->lastname,
+            'email'         => $request->email,
+            'password'      => Hash::make($request->password),
+            'phone_number'  => $request->phone_number,
+            'user_address'  => $request->user_address,
+    ]);
 
-        Auth::login($user);
+    Auth::login($users);
 
-        return redirect('/')->with('success', 'Account created successfully!');
+    return redirect()->route('shop')->with('success', 'Account created successfully!');
     }
 }
+
+

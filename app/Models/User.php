@@ -8,9 +8,24 @@ class User extends Authenticatable
 {
     protected $primaryKey = 'user_id';
 
+    protected $fillable = [
+        'firstname', 'middlename', 'lastname',
+        'email', 'password', 'role_id',
+        'phone_number', 'user_status', 'user_address',
+    ];
+
+    protected $hidden = [
+        'password',
+    ];
+
     public function role()
     {
         return $this->belongsTo(Role::class, 'role_id');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role && strtolower($this->role->role_name) === 'admin';
     }
 
     public function orders()
@@ -18,4 +33,3 @@ class User extends Authenticatable
         return $this->hasMany(Order::class, 'user_id');
     }
 }
-

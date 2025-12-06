@@ -20,65 +20,64 @@
     <h3 class="fw-bold text-center mb-4">Shop by Category</h3>
 
     <div class="row g-4">
-
         <div class="col-md-3">
-    <a href="#" class="text-decoration-none">
-        <div class="card shadow-sm">
-            <img src="https://cdn-images.farfetch-contents.com/20/22/14/24/20221424_51743594_600.jpg"
-                 class="card-img-top"
-                 style="height: 240px; object-fit: cover;"
-                 alt="Shoulder Bags">
-            <div class="card-body text-center">
-                <h5 class="card-title text-dark">Hand Bags</h5>
-            </div>
-        </div>
-    </a>
-</div>
-
-        <div class="col-md-3">
-            <a href="#" class="text-decoration-none">
+            <a href="{{ route('shop', ['category' => 'Hand Bags']) }}" class="text-decoration-none">
                 <div class="card shadow-sm">
-                 <img src="https://coach.scene7.com/is/image/Coach/cv934_imblk_a0?$imageRec$"
-                 class="card-img-top"
-                 style="height: 240px; object-fit: cover;"
-                 alt="Shoulder Bags">
-                <div class="card-body text-center">
-                <h5 class="card-title text-dark">Shoulder Bags</h5>
-            </div>
+                    <img src="https://cdn-images.farfetch-contents.com/20/22/14/24/20221424_51743594_600.jpg"
+                         class="card-img-top"
+                         style="height: 240px; object-fit: cover;"
+                         alt="Hand Bags">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Hand Bags</h5>
+                    </div>
+                </div>
+            </a>
         </div>
-         </a>
-</div>
 
         <div class="col-md-3">
-    <a href="#" class="text-decoration-none">
-        <div class="card shadow-sm">
-            <img src="https://www.nomatic.com/cdn/shop/files/EDBK25-OLV-02_Backpack20L_NOMATIC_ECOMM_Main.png?v=1762198160&width=1024"
-                 class="card-img-top"
-                 style="height: 240px; object-fit: cover;"
-                 alt="Shoulder Bags">
-            <div class="card-body text-center">
-                <h5 class="card-title text-dark">Backpacks</h5>
-            </div>
+            <a href="{{ route('shop', ['category' => 'Shoulder Bags']) }}" class="text-decoration-none">
+                <div class="card shadow-sm">
+                    <img src="https://coach.scene7.com/is/image/Coach/cv934_imblk_a0?$imageRec$"
+                         class="card-img-top"
+                         style="height: 240px; object-fit: cover;"
+                         alt="Shoulder Bags">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Shoulder Bags</h5>
+                    </div>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
 
         <div class="col-md-3">
-    <a href="#" class="text-decoration-none">
-        <div class="card shadow-sm">
-            <img src="https://m.media-amazon.com/images/I/71A--DHlcBL._AC_UY1000_.jpg"
-                 class="card-img-top"
-                 style="height: 240px; object-fit: cover;"
-                 alt="Shoulder Bags">
-            <div class="card-body text-center">
-                <h5 class="card-title text-dark">Belt Bags</h5>
-            </div>
+            <a href="{{ route('shop', ['category' => 'Backpacks']) }}" class="text-decoration-none">
+                <div class="card shadow-sm">
+                    <img src="https://www.nomatic.com/cdn/shop/files/EDBK25-OLV-02_Backpack20L_NOMATIC_ECOMM_Main.png?v=1762198160&width=1024"
+                         class="card-img-top"
+                         style="height: 240px; object-fit: cover;"
+                         alt="Backpacks">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Backpacks</h5>
+                    </div>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
 
+        <div class="col-md-3">
+            <a href="{{ route('shop', ['category' => 'Belt Bags']) }}" class="text-decoration-none">
+                <div class="card shadow-sm">
+                    <img src="https://m.media-amazon.com/images/I/71A--DHlcBL._AC_UY1000_.jpg"
+                         class="card-img-top"
+                         style="height: 240px; object-fit: cover;"
+                         alt="Belt Bags">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">Belt Bags</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
     </div>
 </div>
+
 
 {{-- Featured Products --}}
 <div class="container mt-5">
